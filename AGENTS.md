@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Technical verification of translating block theme strings with a Block Bindings source (`mytheme/i18n`).
+Technical verification of translating block theme strings with a Block Bindings source (`block-translation/i18n`).
 
 ## Layout
 

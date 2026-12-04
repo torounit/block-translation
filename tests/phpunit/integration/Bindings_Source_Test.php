@@ -36,7 +36,7 @@ class Bindings_Source_Test extends \WP_UnitTestCase {
 	}
 
 	public function test_base_language_keeps_the_markup(): void {
-		$markup = '<!-- wp:heading {"metadata":{"bindings":{"content":{"source":"mytheme/i18n","args":{"values":{"en_US":"Hello"}}}}}} -->
+		$markup = '<!-- wp:heading {"metadata":{"bindings":{"content":{"source":"block-translation/i18n","args":{"values":{"en_US":"Hello"}}}}}} -->
 <h2 class="wp-block-heading">こんにちは</h2>
 <!-- /wp:heading -->';
 
@@ -44,7 +44,7 @@ class Bindings_Source_Test extends \WP_UnitTestCase {
 	}
 
 	public function test_other_language_replaces_the_text(): void {
-		$markup = '<!-- wp:heading {"metadata":{"bindings":{"content":{"source":"mytheme/i18n","args":{"values":{"en_US":"Hello"}}}}}} -->
+		$markup = '<!-- wp:heading {"metadata":{"bindings":{"content":{"source":"block-translation/i18n","args":{"values":{"en_US":"Hello"}}}}}} -->
 <h2 class="wp-block-heading">こんにちは</h2>
 <!-- /wp:heading -->';
 
@@ -52,7 +52,7 @@ class Bindings_Source_Test extends \WP_UnitTestCase {
 	}
 
 	public function test_missing_translation_keeps_the_markup(): void {
-		$markup = '<!-- wp:heading {"metadata":{"bindings":{"content":{"source":"mytheme/i18n","args":{"values":{"en_US":"Hello"}}}}}} -->
+		$markup = '<!-- wp:heading {"metadata":{"bindings":{"content":{"source":"block-translation/i18n","args":{"values":{"en_US":"Hello"}}}}}} -->
 <h2 class="wp-block-heading">こんにちは</h2>
 <!-- /wp:heading -->';
 
@@ -60,7 +60,7 @@ class Bindings_Source_Test extends \WP_UnitTestCase {
 	}
 
 	public function test_binding_without_args_keeps_the_markup(): void {
-		$markup = '<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"mytheme/i18n"}}}} -->
+		$markup = '<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"block-translation/i18n"}}}} -->
 <p>訳なし</p>
 <!-- /wp:paragraph -->';
 
@@ -68,7 +68,7 @@ class Bindings_Source_Test extends \WP_UnitTestCase {
 	}
 
 	public function test_rich_text_translation_keeps_its_formatting(): void {
-		$markup = '<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"mytheme/i18n","args":{"values":{"en_US":"<strong>Bold</strong> and <a href=\"https://example.com/en\">link</a>"}}}}}} -->
+		$markup = '<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"block-translation/i18n","args":{"values":{"en_US":"<strong>Bold</strong> and <a href=\"https://example.com/en\">link</a>"}}}}}} -->
 <p><strong>太字</strong></p>
 <!-- /wp:paragraph -->';
 
@@ -79,7 +79,7 @@ class Bindings_Source_Test extends \WP_UnitTestCase {
 	}
 
 	public function test_button_text_and_url(): void {
-		$markup = '<!-- wp:button {"metadata":{"bindings":{"text":{"source":"mytheme/i18n","args":{"values":{"en_US":"Contact"}}},"url":{"source":"mytheme/i18n","args":{"values":{"en_US":"https://example.com/en"}}}}}} -->
+		$markup = '<!-- wp:button {"metadata":{"bindings":{"text":{"source":"block-translation/i18n","args":{"values":{"en_US":"Contact"}}},"url":{"source":"block-translation/i18n","args":{"values":{"en_US":"https://example.com/en"}}}}}} -->
 <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://example.com/ja">連絡</a></div>
 <!-- /wp:button -->';
 
@@ -90,7 +90,7 @@ class Bindings_Source_Test extends \WP_UnitTestCase {
 	}
 
 	public function test_image_alt_and_url(): void {
-		$markup = '<!-- wp:image {"metadata":{"bindings":{"alt":{"source":"mytheme/i18n","args":{"values":{"en_US":"Workspace"}}},"url":{"source":"mytheme/i18n","args":{"values":{"en_US":"https://example.com/en.png"}}}}}} -->
+		$markup = '<!-- wp:image {"metadata":{"bindings":{"alt":{"source":"block-translation/i18n","args":{"values":{"en_US":"Workspace"}}},"url":{"source":"block-translation/i18n","args":{"values":{"en_US":"https://example.com/en.png"}}}}}} -->
 <figure class="wp-block-image"><img src="https://example.com/ja.png" alt="作業スペース"/></figure>
 <!-- /wp:image -->';
 
@@ -101,7 +101,7 @@ class Bindings_Source_Test extends \WP_UnitTestCase {
 	}
 
 	public function test_image_caption(): void {
-		$markup = '<!-- wp:image {"metadata":{"bindings":{"caption":{"source":"mytheme/i18n","args":{"values":{"en_US":"English caption"}}}}}} -->
+		$markup = '<!-- wp:image {"metadata":{"bindings":{"caption":{"source":"block-translation/i18n","args":{"values":{"en_US":"English caption"}}}}}} -->
 <figure class="wp-block-image"><img src="https://example.com/a.png" alt=""/><figcaption class="wp-element-caption">キャプション</figcaption></figure>
 <!-- /wp:image -->';
 
@@ -112,7 +112,7 @@ class Bindings_Source_Test extends \WP_UnitTestCase {
 	 * A caption is only replaced, never added: the base language needs one too.
 	 */
 	public function test_image_caption_is_not_added_without_figcaption(): void {
-		$markup = '<!-- wp:image {"metadata":{"bindings":{"caption":{"source":"mytheme/i18n","args":{"values":{"en_US":"English caption"}}}}}} -->
+		$markup = '<!-- wp:image {"metadata":{"bindings":{"caption":{"source":"block-translation/i18n","args":{"values":{"en_US":"English caption"}}}}}} -->
 <figure class="wp-block-image"><img src="https://example.com/a.png" alt=""/></figure>
 <!-- /wp:image -->';
 
@@ -120,7 +120,7 @@ class Bindings_Source_Test extends \WP_UnitTestCase {
 	}
 
 	public function test_navigation_link_url(): void {
-		$markup = '<!-- wp:navigation-link {"label":"会社概要","url":"/about/","kind":"custom","metadata":{"bindings":{"url":{"source":"mytheme/i18n","args":{"values":{"en_US":"/en/about/"}}}}}} /-->';
+		$markup = '<!-- wp:navigation-link {"label":"会社概要","url":"/about/","kind":"custom","metadata":{"bindings":{"url":{"source":"block-translation/i18n","args":{"values":{"en_US":"/en/about/"}}}}}} /-->';
 
 		$this->assertStringContainsString( 'href="/en/about/"', $this->render( $markup, 'en_US' ) );
 		$this->assertStringContainsString( 'href="/about/"', $this->render( $markup, 'ja' ) );
@@ -135,8 +135,8 @@ class Bindings_Source_Test extends \WP_UnitTestCase {
 		$en     = self::factory()->attachment->create_upload_object( DIR_TESTDATA . '/images/33772.jpg' );
 		$ja_url = wp_get_attachment_image_url( $ja, 'medium' );
 		$en_url = wp_get_attachment_image_url( $en, 'medium' );
-		$url    = '"url":{"source":"mytheme/i18n","args":{"values":{"en_US":"' . $en_url . '"}}}';
-		$id     = '"id":{"source":"mytheme/i18n","args":{"values":{"en_US":' . $en . '}}}';
+		$url    = '"url":{"source":"block-translation/i18n","args":{"values":{"en_US":"' . $en_url . '"}}}';
+		$id     = '"id":{"source":"block-translation/i18n","args":{"values":{"en_US":' . $en . '}}}';
 		$html   = '<figure class="wp-block-image size-medium"><img src="' . $ja_url . '" alt="" class="wp-image-' . $ja . '"/></figure>';
 
 		$url_only   = '<!-- wp:image {"id":' . $ja . ',"sizeSlug":"medium","metadata":{"bindings":{' . $url . '}}} -->' . $html . '<!-- /wp:image -->';
@@ -157,7 +157,7 @@ class Bindings_Source_Test extends \WP_UnitTestCase {
 	 * Core does not let `label` be bound: the plugin adds it to the supported attributes.
 	 */
 	public function test_navigation_link_label(): void {
-		$markup = '<!-- wp:navigation-link {"label":"会社概要","url":"/about/","kind":"custom","metadata":{"bindings":{"label":{"source":"mytheme/i18n","args":{"values":{"en_US":"About"}}}}}} /-->';
+		$markup = '<!-- wp:navigation-link {"label":"会社概要","url":"/about/","kind":"custom","metadata":{"bindings":{"label":{"source":"block-translation/i18n","args":{"values":{"en_US":"About"}}}}}} /-->';
 
 		$this->assertStringContainsString( '>About</span>', $this->render( $markup, 'en_US' ) );
 		$this->assertStringContainsString( '>会社概要</span>', $this->render( $markup, 'ja' ) );

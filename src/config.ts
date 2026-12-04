@@ -27,7 +27,7 @@ declare global {
 }
 
 const serverConfig: ServerConfig = window.blockTranslation ?? {
-	source: 'mytheme/i18n',
+	source: 'block-translation/i18n',
 	defaultLocale: 'en_US',
 	initialLocale: 'en_US',
 	locales: [ 'en_US' ],

@@ -2,7 +2,7 @@
 
 Translates the texts of a block theme (templates, template parts and patterns) per language, in the Site Editor.
 
-Translations live in the block markup, in a [Block Bindings](https://developer.wordpress.org/block-editor/reference-guides/block-api/block-bindings/) source named `mytheme/i18n`. Saving a template and exporting the theme work as usual, and the translations go with the markup.
+Translations live in the block markup, in a [Block Bindings](https://developer.wordpress.org/block-editor/reference-guides/block-api/block-bindings/) source named `block-translation/i18n`. Saving a template and exporting the theme work as usual, and the translations go with the markup.
 
 > [!NOTE]
 > This is a technical verification, not a released plugin. It was verified on WordPress 7.3-alpha with [Bogo](https://wordpress.org/plugins/bogo/) 3.9.3 and [Create Block Theme](https://wordpress.org/plugins/create-block-theme/) 2.10.2.
@@ -20,7 +20,7 @@ A translatable block is a regular block with `metadata.bindings`. Its structure 
 - **`args`**: optional. A block that was just made translatable has none.
 
 ```html
-<!-- wp:heading {"level":1,"metadata":{"bindings":{"content":{"source":"mytheme/i18n","args":{"values":{"en_US":"Make something beautiful"}}}}}} -->
+<!-- wp:heading {"level":1,"metadata":{"bindings":{"content":{"source":"block-translation/i18n","args":{"values":{"en_US":"Make something beautiful"}}}}}} -->
 <h1 class="wp-block-heading">美しいものをつくろう</h1>
 <!-- /wp:heading -->
 ```
@@ -29,9 +29,9 @@ Texts and URLs are handled the same way. An image binds `id` together with `url`
 
 ```html
 <!-- wp:image {"id":7,"sizeSlug":"full","metadata":{"bindings":{
-  "id":{"source":"mytheme/i18n","args":{"values":{"en_US":8}}},
-  "url":{"source":"mytheme/i18n","args":{"values":{"en_US":"https://example.com/hero-en.png"}}},
-  "alt":{"source":"mytheme/i18n","args":{"values":{"en_US":"Workspace"}}}
+  "id":{"source":"block-translation/i18n","args":{"values":{"en_US":8}}},
+  "url":{"source":"block-translation/i18n","args":{"values":{"en_US":"https://example.com/hero-en.png"}}},
+  "alt":{"source":"block-translation/i18n","args":{"values":{"en_US":"Workspace"}}}
 }}} -->
 <figure class="wp-block-image size-full"><img src="https://example.com/hero.png" alt="作業スペース" class="wp-image-7"/></figure>
 <!-- /wp:image -->

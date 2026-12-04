@@ -19,9 +19,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Bindings_Source {
 
 	/**
-	 * Source name. Kept as written in the spec for now.
+	 * Source name.
 	 */
-	public const NAME = 'mytheme/i18n';
+	public const NAME = 'block-translation/i18n';
 
 	/**
 	 * Register hooks.

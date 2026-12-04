@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
  */
 import { findUntranslated } from '../untranslated';
 
-const SOURCE = 'mytheme/i18n';
+const SOURCE = 'block-translation/i18n';
 
 const bound = ( values?: Record< string, unknown > ) => ( {
 	source: SOURCE,

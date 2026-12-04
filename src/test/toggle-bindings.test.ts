@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
  */
 import { toggleBindings } from '../toggle-bindings';
 
-const SOURCE = 'mytheme/i18n';
+const SOURCE = 'block-translation/i18n';
 
 describe( 'toggleBindings', () => {
 	it( 'binds every translatable attribute', () => {
