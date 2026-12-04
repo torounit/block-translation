@@ -1,0 +1,25 @@
+# Dependencies
+/vendor/
+/node_modules/
+
+# Build artifacts
+/build/
+
+# IDE
+.idea/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# WordPress test config
+/wp-tests-config.php
+
+*.cache
+
+# Local wp-env overrides (may contain API keys)
+.wp-env*.override.json
+
+# wp-env debug log
+/tests/_output/

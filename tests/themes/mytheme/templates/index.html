@@ -1,0 +1,27 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","layout":{"type":"constrained"}} -->
+<main class="wp-block-group"><!-- wp:heading {"level":1,"metadata":{"bindings":{"content":{"source":"mytheme/i18n","args":{"values":{"en_US":"Make something beautiful"}}}}}} -->
+<h1 class="wp-block-heading">美しいものをつくろう</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"mytheme/i18n"}}}} -->
+<p>訳のない段落（args なし）</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"mytheme/i18n","args":{"values":{"en_US":"Text with <strong>bold</strong> and a <a href=\"https://example.com/en\">link</a>"}}}}}} -->
+<p><strong>太字</strong>と<a href="https://example.com/ja">リンク</a>を含む文</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"metadata":{"bindings":{"text":{"source":"mytheme/i18n","args":{"values":{"en_US":"Contact us"}}},"url":{"source":"mytheme/i18n","args":{"values":{"en_US":"https://example.com/en/contact"}}}}}} -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://example.com/contact">お問い合わせ</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:image {"metadata":{"bindings":{"alt":{"source":"mytheme/i18n","args":{"values":{"en_US":"Workspace"}}},"url":{"source":"mytheme/i18n","args":{"values":{"en_US":"/wp-content/themes/mytheme/assets/hero-en.png"}}}}}} -->
+<figure class="wp-block-image"><img src="/wp-content/themes/mytheme/assets/hero.png" alt="作業スペース"/></figure>
+<!-- /wp:image -->
+
+<!-- wp:pattern {"slug":"mytheme/cta"} /--></main>
+<!-- /wp:group -->

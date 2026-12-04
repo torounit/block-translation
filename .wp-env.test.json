@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/wp-env.json",
+	"core": "https://wordpress.org/nightly-builds/wordpress-latest.zip",
+	"testsEnvironment": false,
+	"plugins": [ ".", "https://downloads.wordpress.org/plugin/bogo.zip" ],
+	"themes": [ "./tests/themes/mytheme" ],
+	"autoPort": true,
+	"port": 8899,
+	"config": {
+		"WP_DEBUG": true
+	},
+	"mappings": {
+		"/wp-content/plugins/block-translation": "."
+	},
+	"phpVersion": "8.4"
+}

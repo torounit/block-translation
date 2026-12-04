@@ -1,0 +1,39 @@
+{
+	"name": "torounit/block-translation",
+	"description": "Translates block theme strings per language with a Block Bindings source.",
+	"type": "wordpress-plugin",
+	"license": "GPL-2.0-or-later",
+	"require": {
+		"php": ">=8.2"
+	},
+	"require-dev": {
+		"wp-coding-standards/wpcs": "^3.0",
+		"phpcompatibility/php-compatibility": "*",
+		"phpcompatibility/phpcompatibility-wp": "*",
+		"dealerdirect/phpcodesniffer-composer-installer": "*",
+		"phpunit/phpunit": "^9.6",
+		"doctrine/instantiator": "^1.5 || ~2.0.0",
+		"yoast/phpunit-polyfills": "^4.0",
+		"wp-phpunit/wp-phpunit": "^7.1"
+	},
+	"autoload": {
+		"psr-4": {
+			"Block_Translation\\": "includes/"
+		}
+	},
+	"autoload-dev": {
+		"psr-4": {
+			"Block_Translation\\Tests\\Integration\\": "tests/phpunit/integration/"
+		}
+	},
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true
+		}
+	},
+	"scripts": {
+		"lint": "phpcs",
+		"lint:fix": "phpcbf",
+		"test": "phpunit"
+	}
+}
