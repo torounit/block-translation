@@ -1,45 +1,46 @@
 /**
  * WordPress dependencies
  */
-import { createReduxStore, register } from '@wordpress/data';
+import {
+	createReduxStore,
+	createRegistrySelector,
+	register,
+} from '@wordpress/data';
+import { store as preferencesStore } from '@wordpress/preferences';
 
 /**
  * Internal dependencies
  */
 import { config } from './config';
+import { resolveLocale } from './locale';
 
-type State = {
-	locale: string;
-};
-
-type Action = {
-	type: 'SET_LOCALE';
-	locale: string;
-};
-
-const DEFAULT_STATE: State = {
-	locale: config.defaultLocale,
-};
+const SCOPE = 'block-translation';
 
 /**
- * Holds the language being edited. Not persisted: it resets on reload.
+ * The language being edited.
+ *
+ * Kept in the preferences store, so it is remembered per user across reloads.
  */
-export const store = createReduxStore( 'block-translation', {
-	reducer( state: State = DEFAULT_STATE, action: Action ): State {
-		if ( action.type === 'SET_LOCALE' ) {
-			return { ...state, locale: action.locale };
-		}
-		return state;
-	},
+export const store = createReduxStore( SCOPE, {
+	reducer: ( state: Record< string, never > = {} ) => state,
 	actions: {
-		setLocale( locale: string ): Action {
-			return { type: 'SET_LOCALE', locale };
-		},
+		setLocale:
+			( locale: string ) =>
+			( { registry }: { registry: any } ) => {
+				registry
+					.dispatch( preferencesStore )
+					.set( SCOPE, 'locale', locale );
+			},
 	},
 	selectors: {
-		getLocale( state: State ): string {
-			return state.locale;
-		},
+		getLocale: createRegistrySelector(
+			( select: any ) => (): string =>
+				resolveLocale(
+					select( preferencesStore ).get( SCOPE, 'locale' ),
+					config.languages.map( ( language ) => language.locale ),
+					config.defaultLocale
+				)
+		),
 	},
 } );
 
