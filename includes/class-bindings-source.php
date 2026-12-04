@@ -53,9 +53,9 @@ class Bindings_Source {
 	 * Returns null when there is none, so the markup of the base language is kept.
 	 *
 	 * @param array $source_args Binding args. `values` maps a locale to a translation.
-	 * @return string|null
+	 * @return string|int|null
 	 */
-	public function get_value( array $source_args ): ?string {
+	public function get_value( array $source_args ): string|int|null {
 		$values = $source_args['values'] ?? null;
 
 		if ( ! is_array( $values ) ) {
@@ -64,6 +64,6 @@ class Bindings_Source {
 
 		$value = $values[ determine_locale() ] ?? null;
 
-		return is_string( $value ) ? $value : null;
+		return is_string( $value ) || is_int( $value ) ? $value : null;
 	}
 }

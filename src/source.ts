@@ -13,7 +13,7 @@ import { store } from './store';
 type Binding = {
 	source?: string;
 	args?: {
-		values?: Record< string, string >;
+		values?: Record< string, string | number >;
 	};
 	newValue?: unknown;
 };
@@ -80,7 +80,11 @@ registerBlockBindingsSource( {
 					...current?.args,
 					values: {
 						...current?.args?.values,
-						[ locale ]: String( newValue ?? '' ),
+						// Numbers are kept as is: the image `id` is one.
+						[ locale ]:
+							typeof newValue === 'number'
+								? newValue
+								: String( newValue ?? '' ),
 					},
 				},
 			};
