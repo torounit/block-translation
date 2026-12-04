@@ -25,6 +25,7 @@ class Plugin {
 	 */
 	public function init(): void {
 		( new Bindings_Source() )->register();
+		( new Translatable_Attributes() )->register();
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_block_editor_assets' ) );
 	}
 
@@ -59,6 +60,7 @@ class Plugin {
 					'source'        => Bindings_Source::NAME,
 					'defaultLocale' => $languages->get_default_locale(),
 					'languages'     => $languages->get_available_languages(),
+					'blocks'        => ( new Translatable_Attributes() )->get_all(),
 				)
 			) . ';',
 			'before'

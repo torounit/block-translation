@@ -20,16 +20,19 @@
 		"wp-env": "wp-env",
 		"test:php": "npm-run-all test:php:setup test:php:base",
 		"test:php:setup": "wp-env --config=.wp-env.test.json start",
-		"test:php:base": "wp-env --config=.wp-env.test.json run --env-cwd='wp-content/plugins/block-translation' wordpress vendor/bin/phpunit -c phpunit.xml.dist"
+		"test:php:base": "wp-env --config=.wp-env.test.json run --env-cwd='wp-content/plugins/block-translation' wordpress vendor/bin/phpunit -c phpunit.xml.dist",
+		"test:js": "wp-scripts test-unit-js"
 	},
 	"private": true,
 	"dependencies": {
 		"@wordpress/block-editor": "^20.1.0",
 		"@wordpress/blocks": "^17.2.0",
 		"@wordpress/components": "^45.0.0",
+		"@wordpress/compose": "^9.2.0",
 		"@wordpress/data": "^11.2.0",
 		"@wordpress/editor": "^16.2.0",
 		"@wordpress/element": "^10.2.0",
+		"@wordpress/hooks": "^5.2.0",
 		"@wordpress/i18n": "^7.2.0",
 		"@wordpress/plugins": "^8.2.0"
 	},
@@ -41,6 +44,8 @@
 		"@wordpress/scripts": "^37.2.0",
 		"npm-run-all": "^4.1.5",
 		"prettier": "npm:wp-prettier@^3.9.6",
-		"typescript": "^6.0.3"
+		"typescript": "^6.0.3",
+		"vite": "^8.4.1",
+		"vitest": "^5.1.2"
 	}
 }

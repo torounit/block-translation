@@ -152,4 +152,26 @@ class Bindings_Source_Test extends \WP_UnitTestCase {
 		$this->assertStringContainsString( 'wp-image-' . $en . '"', $rendered );
 		$this->assertStringContainsString( 'srcset=', $rendered );
 	}
+
+	/**
+	 * Core does not let `label` be bound: the plugin adds it to the supported attributes.
+	 */
+	public function test_navigation_link_label(): void {
+		$markup = '<!-- wp:navigation-link {"label":"会社概要","url":"/about/","kind":"custom","metadata":{"bindings":{"label":{"source":"mytheme/i18n","args":{"values":{"en_US":"About"}}}}}} /-->';
+
+		$this->assertStringContainsString( '>About</span>', $this->render( $markup, 'en_US' ) );
+		$this->assertStringContainsString( '>会社概要</span>', $this->render( $markup, 'ja' ) );
+	}
+
+	public function test_translatable_attributes_are_limited_to_supported_ones(): void {
+		$attributes = ( new \Block_Translation\Translatable_Attributes() )->get_all();
+
+		$this->assertSame( array( 'content' ), $attributes['core/paragraph'] );
+		$this->assertContains( 'label', $attributes['core/navigation-link'] );
+		$this->assertContains( 'id', $attributes['core/image'] );
+
+		foreach ( $attributes as $block_name => $names ) {
+			$this->assertSame( array(), array_diff( $names, get_block_bindings_supported_attributes( $block_name ) ) );
+		}
+	}
 }

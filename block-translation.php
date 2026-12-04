@@ -25,6 +25,7 @@ define( 'BLOCK_TRANSLATION_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
 require_once BLOCK_TRANSLATION_PLUGIN_DIR . 'includes/class-languages.php';
 require_once BLOCK_TRANSLATION_PLUGIN_DIR . 'includes/class-bindings-source.php';
+require_once BLOCK_TRANSLATION_PLUGIN_DIR . 'includes/class-translatable-attributes.php';
 require_once BLOCK_TRANSLATION_PLUGIN_DIR . 'includes/class-plugin.php';
 
 add_action(

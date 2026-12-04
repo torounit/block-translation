@@ -13,6 +13,7 @@ import { __ } from '@wordpress/i18n';
 import { config } from './config';
 import { store } from './store';
 import './source';
+import './translatable-control';
 
 const SIDEBAR_NAME = 'block-translation-sidebar';
 

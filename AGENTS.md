@@ -20,6 +20,7 @@ npm run build            # Production build → build/
 npm start                # Development watch mode
 npm run wp-env -- start  # Start WordPress (base language ja, Bogo, Create Block Theme)
 npm run test:php         # Run PHPUnit tests on wp-env
+npm run test:js          # Run Vitest tests
 composer lint            # Run PHPCS (uses phpcs.xml.dist)
 npm run lint:js          # ESLint
 npm run lint:type        # TypeScript
