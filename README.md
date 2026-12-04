@@ -1,11 +1,19 @@
 # Block Translation
 
+> [!WARNING]
+> This is a proof of concept, not a released plugin. It exists to check whether the approach works, and it is not meant for production sites. It was verified on WordPress 7.3-alpha with [Bogo](https://wordpress.org/plugins/bogo/) 3.9.3 and [Create Block Theme](https://wordpress.org/plugins/create-block-theme/) 2.10.2.
+
 Translates the texts of a block theme (templates, template parts and patterns) per language, in the Site Editor.
 
-Translations live in the block markup, in a [Block Bindings](https://developer.wordpress.org/block-editor/reference-guides/block-api/block-bindings/) source named `block-translation/i18n`. Saving a template and exporting the theme work as usual, and the translations go with the markup.
+## How it works
 
-> [!NOTE]
-> This is a technical verification, not a released plugin. It was verified on WordPress 7.3-alpha with [Bogo](https://wordpress.org/plugins/bogo/) 3.9.3 and [Create Block Theme](https://wordpress.org/plugins/create-block-theme/) 2.10.2.
+Saving a template in the Site Editor expands its patterns and fixes their texts in the language of that moment, so a theme translated with gettext loses its other languages there. This plugin keeps the translations in the block markup instead.
+
+1. A block is bound to a [Block Bindings](https://developer.wordpress.org/block-editor/reference-guides/block-api/block-bindings/) source named `block-translation/i18n`. The binding holds the translations, keyed by locale.
+2. On the front end, WordPress asks the source for a value while rendering the block. The source returns the translation for the current locale, and WordPress puts it into the HTML. When there is no translation, the source returns nothing and the HTML of the base language is left as it is.
+3. In the editor, the same source reads and writes either the block itself or the translation of the binding, depending on the language being edited.
+
+As the translations are part of the markup, saving a template and exporting the theme work as usual. No `.po` / `.mo` files and no extra database tables are involved. A multilingual plugin such as Bogo only has to decide the locale of the page.
 
 ## Markup
 
