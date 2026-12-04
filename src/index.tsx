@@ -14,6 +14,7 @@ import { __, sprintf } from '@wordpress/i18n';
 import { config } from './config';
 import { getLocaleLabel } from './locale';
 import { store } from './store';
+import { UntranslatedPanel } from './untranslated-panel';
 import './source';
 import './translatable-control';
 
@@ -109,6 +110,7 @@ const LanguageSidebar = () => {
 						onChange={ onChange }
 					/>
 				</PanelBody>
+				<UntranslatedPanel />
 			</PluginSidebar>
 		</>
 	);
