@@ -59,7 +59,8 @@ class Plugin {
 				array(
 					'source'        => Bindings_Source::NAME,
 					'defaultLocale' => $languages->get_default_locale(),
-					'languages'     => $languages->get_available_languages(),
+					'initialLocale' => $languages->get_initial_locale(),
+					'locales'       => $languages->get_available_locales(),
 					'blocks'        => ( new Translatable_Attributes() )->get_all(),
 				)
 			) . ';',

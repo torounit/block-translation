@@ -19,7 +19,7 @@ const SCOPE = 'block-translation';
 /**
  * The language being edited.
  *
- * Kept in the preferences store, so it is remembered per user across reloads.
+ * A choice is kept in the preferences store, so it is remembered per user across reloads.
  */
 export const store = createReduxStore( SCOPE, {
 	reducer: ( state: Record< string, never > = {} ) => state,
@@ -27,18 +27,24 @@ export const store = createReduxStore( SCOPE, {
 		setLocale:
 			( locale: string ) =>
 			( { registry }: { registry: any } ) => {
-				registry
-					.dispatch( preferencesStore )
-					.set( SCOPE, 'locale', locale );
+				const { set } = registry.dispatch( preferencesStore );
+				set( SCOPE, 'locale', locale );
+				set( SCOPE, 'basis', config.initialLocale );
 			},
 	},
 	selectors: {
 		getLocale: createRegistrySelector(
 			( select: any ) => (): string =>
 				resolveLocale(
-					select( preferencesStore ).get( SCOPE, 'locale' ),
+					{
+						locale: select( preferencesStore ).get(
+							SCOPE,
+							'locale'
+						),
+						basis: select( preferencesStore ).get( SCOPE, 'basis' ),
+					},
 					config.languages.map( ( language ) => language.locale ),
-					config.defaultLocale
+					config.initialLocale
 				)
 		),
 	},

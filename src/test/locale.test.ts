@@ -6,18 +6,34 @@ import { describe, expect, it } from 'vitest';
 /**
  * Internal dependencies
  */
-import { getLocaleLabel, resolveLocale } from '../locale';
+import { getLanguageName, getLocaleLabel, resolveLocale } from '../locale';
 
 describe( 'resolveLocale', () => {
 	const locales = [ 'ja', 'en_US' ];
 
-	it( 'keeps an available locale', () => {
-		expect( resolveLocale( 'en_US', locales, 'ja' ) ).toBe( 'en_US' );
+	it( 'starts from the initial locale', () => {
+		expect( resolveLocale( {}, locales, 'en_US' ) ).toBe( 'en_US' );
 	} );
 
-	it( 'falls back to the base language', () => {
-		expect( resolveLocale( undefined, locales, 'ja' ) ).toBe( 'ja' );
-		expect( resolveLocale( 'fr_FR', locales, 'ja' ) ).toBe( 'ja' );
+	it( 'keeps a choice made under the same initial locale', () => {
+		expect(
+			resolveLocale( { locale: 'ja', basis: 'en_US' }, locales, 'en_US' )
+		).toBe( 'ja' );
+	} );
+
+	it( 'drops the choice when the initial locale changes', () => {
+		expect(
+			resolveLocale( { locale: 'ja', basis: 'en_US' }, locales, 'ja' )
+		).toBe( 'ja' );
+		expect(
+			resolveLocale( { locale: 'en_US', basis: 'en_US' }, locales, 'ja' )
+		).toBe( 'ja' );
+	} );
+
+	it( 'drops a choice that is no longer available', () => {
+		expect(
+			resolveLocale( { locale: 'fr_FR', basis: 'ja' }, locales, 'ja' )
+		).toBe( 'ja' );
 	} );
 } );
 
@@ -30,6 +46,21 @@ describe( 'getLocaleLabel', () => {
 	it( 'keeps the region when the language is shared', () => {
 		expect( getLocaleLabel( 'en_GB', [ 'en_US', 'en_GB' ] ) ).toBe(
 			'EN-GB'
+		);
+	} );
+} );
+
+describe( 'getLanguageName', () => {
+	it( 'names a language in the display language', () => {
+		expect( getLanguageName( 'ja', 'en' ) ).toBe( 'Japanese' );
+		expect( getLanguageName( 'en_US', 'en' ) ).toBe(
+			'English (United States)'
+		);
+	} );
+
+	it( 'falls back to the locale', () => {
+		expect( getLanguageName( 'not a locale', 'en' ) ).toBe(
+			'not a locale'
 		);
 	} );
 } );

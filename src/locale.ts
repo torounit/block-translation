@@ -1,18 +1,29 @@
+export type LocalePreference = {
+	locale?: unknown;
+	basis?: unknown;
+};
+
 /**
- * Falls back to the base language when the remembered locale is no longer available.
+ * The language being edited.
  *
- * @param locale        Remembered locale.
+ * Starts from the initial locale (the language of the user). A choice made in the
+ * editor is remembered together with the initial locale it was made under, and is
+ * dropped when that changes: switching the admin language switches the editing language.
+ *
+ * @param preference    Remembered choice.
  * @param locales       Available locales.
- * @param defaultLocale Locale of the base language.
+ * @param initialLocale Locale to start editing in.
  */
 export const resolveLocale = (
-	locale: unknown,
+	preference: LocalePreference,
 	locales: string[],
-	defaultLocale: string
+	initialLocale: string
 ): string =>
-	typeof locale === 'string' && locales.includes( locale )
-		? locale
-		: defaultLocale;
+	typeof preference.locale === 'string' &&
+	locales.includes( preference.locale ) &&
+	preference.basis === initialLocale
+		? preference.locale
+		: initialLocale;
 
 /**
  * Short label of a locale for the editor header, e.g. `JA` for `ja` and `EN` for `en_US`.
@@ -30,4 +41,26 @@ export const getLocaleLabel = ( locale: string, locales: string[] ): string => {
 	return isAmbiguous && region
 		? `${ language.toUpperCase() }-${ region }`
 		: language.toUpperCase();
+};
+
+/**
+ * Name of a language in the language of the admin screen, e.g. `英語 (アメリカ合衆国)`.
+ * Falls back to the locale itself.
+ *
+ * @param locale        Locale to name, as WordPress writes it (`en_US`).
+ * @param displayLocale Language to name it in, as a BCP 47 tag (`ja`).
+ */
+export const getLanguageName = (
+	locale: string,
+	displayLocale: string
+): string => {
+	try {
+		const names = new Intl.DisplayNames( [ displayLocale || 'en' ], {
+			type: 'language',
+			languageDisplay: 'standard',
+		} );
+		return names.of( locale.replace( /_/g, '-' ) ) ?? locale;
+	} catch {
+		return locale;
+	}
 };

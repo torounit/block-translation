@@ -1,24 +1,43 @@
+/**
+ * Internal dependencies
+ */
+import { getLanguageName } from './locale';
+
 export type Language = {
 	locale: string;
 	name: string;
 };
 
-type Config = {
+type ServerConfig = {
 	source: string;
 	defaultLocale: string;
-	languages: Language[];
+	initialLocale: string;
+	locales: string[];
 	blocks: Record< string, string[] >;
+};
+
+type Config = ServerConfig & {
+	languages: Language[];
 };
 
 declare global {
 	interface Window {
-		blockTranslation?: Config;
+		blockTranslation?: ServerConfig;
 	}
 }
 
-export const config: Config = window.blockTranslation ?? {
+const serverConfig: ServerConfig = window.blockTranslation ?? {
 	source: 'mytheme/i18n',
 	defaultLocale: 'en_US',
-	languages: [ { locale: 'en_US', name: 'English' } ],
+	initialLocale: 'en_US',
+	locales: [ 'en_US' ],
 	blocks: {},
+};
+
+export const config: Config = {
+	...serverConfig,
+	languages: serverConfig.locales.map( ( locale ) => ( {
+		locale,
+		name: getLanguageName( locale, document.documentElement.lang ),
+	} ) ),
 };
