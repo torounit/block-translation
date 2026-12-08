@@ -8,7 +8,7 @@ import { store as blockEditorStore } from '@wordpress/block-editor';
  * Internal dependencies
  */
 import { config } from './config';
-import { store } from './store';
+import { getEditingLocale } from './editing-locale';
 
 type Binding = {
 	source?: string;
@@ -33,7 +33,7 @@ registerBlockBindingsSource( {
 	// Base language: the raw attribute in the store.
 	// Other languages: `values[ locale ]`, falling back to the raw attribute.
 	getValues( { select, clientId, bindings }: SourceArgs ) {
-		const locale: string = select( store ).getLocale();
+		const locale: string = getEditingLocale( select );
 		const attributes =
 			select( blockEditorStore ).getBlockAttributes( clientId ) ?? {};
 		const values: Record< string, unknown > = {};
@@ -52,7 +52,7 @@ registerBlockBindingsSource( {
 	// Base language: update the raw attribute.
 	// Other languages: update `args.values[ locale ]` of the binding.
 	setValues( { select, dispatch, clientId, bindings }: SourceArgs ) {
-		const locale: string = select( store ).getLocale();
+		const locale: string = getEditingLocale( select );
 		const { updateBlockAttributes } = dispatch( blockEditorStore );
 
 		if ( locale === config.defaultLocale ) {

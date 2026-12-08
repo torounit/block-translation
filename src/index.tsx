@@ -1,7 +1,7 @@
 /**
  * WordPress dependencies
  */
-import { useDispatch, useSelect } from '@wordpress/data';
+import { useDispatch } from '@wordpress/data';
 import { registerPlugin } from '@wordpress/plugins';
 import { PluginSidebar, PluginSidebarMoreMenuItem } from '@wordpress/editor';
 import { PanelBody, SelectControl } from '@wordpress/components';
@@ -12,8 +12,8 @@ import { __, sprintf } from '@wordpress/i18n';
  * Internal dependencies
  */
 import { config } from './config';
+import { useEditingLocale, useSetEditingLocale } from './editing-locale';
 import { getLocaleLabel } from './locale';
-import { store } from './store';
 import { UntranslatedPanel } from './untranslated-panel';
 import './source';
 import './translatable-control';
@@ -22,15 +22,12 @@ const SIDEBAR_NAME = 'block-translation-sidebar';
 const NOTICE_ID = 'block-translation-locale';
 const LOCALES = config.languages.map( ( language ) => language.locale );
 
-const useLocale = () =>
-	useSelect( ( select ) => select( store ).getLocale(), [] );
-
 /**
  * Icon of the sidebar button in the editor header: always shows the language being edited.
  * Filled when it is not the base language, as edits then go to the translations.
  */
 const LocaleBadge = () => {
-	const locale = useLocale();
+	const locale = useEditingLocale();
 	const isBase = locale === config.defaultLocale;
 
 	return (
@@ -57,8 +54,8 @@ const LocaleBadge = () => {
 };
 
 const LanguageSidebar = () => {
-	const locale = useLocale();
-	const { setLocale } = useDispatch( store );
+	const locale = useEditingLocale();
+	const setLocale = useSetEditingLocale();
 	const { createInfoNotice } = useDispatch( noticesStore );
 	const title = __( 'Translation', 'block-translation' );
 

@@ -12,7 +12,7 @@ import { __, _n, sprintf } from '@wordpress/i18n';
  * Internal dependencies
  */
 import { config } from './config';
-import { store } from './store';
+import { useEditingLocale, useSetEditingLocale } from './editing-locale';
 import { findUntranslated, type Untranslated } from './untranslated';
 
 const OTHER_LANGUAGES = config.languages.filter(
@@ -115,8 +115,8 @@ const UntranslatedList = ( { items }: { items: Untranslated[] } ) => {
  */
 export const UntranslatedPanel = () => {
 	const untranslated = useUntranslated();
-	const locale = useSelect( ( select ) => select( store ).getLocale(), [] );
-	const { setLocale } = useDispatch( store );
+	const locale = useEditingLocale();
+	const setLocale = useSetEditingLocale();
 
 	if ( ! OTHER_LANGUAGES.length ) {
 		return null;
