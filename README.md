@@ -1,5 +1,7 @@
 # Block Translation
 
+![Switching the editing language in the Site Editor, translating blocks in place, and viewing the result on the front end](block-translation.gif)
+
 > [!WARNING]
 > This is a proof of concept, not a released plugin. It exists to check whether the approach works, and it is not meant for production sites. It was verified on WordPress 7.3-alpha with [Bogo](https://wordpress.org/plugins/bogo/) 3.9.3 and [Create Block Theme](https://wordpress.org/plugins/create-block-theme/) 2.10.2.
 
